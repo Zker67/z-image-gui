@@ -1,0 +1,605 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'Rajdhani', 'Orbitron', system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: dark;
+  background-color: #050505; /* Deep black base */
+  color: #e0e0e0;
+}
+
+body {
+  margin: 0;
+  overflow: hidden; /* App handles scrolling */
+  width: 100vw;
+  height: 100vh;
+}
+
+/* --- Global Cyberpunk Scrollbar (Unified) --- */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+  background-color: transparent;
+}
+::-webkit-scrollbar-track {
+  background-color: rgba(0, 0, 0, 0.2);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(252, 238, 10, 0.6); /* Cyber Yellow Base */
+  border-radius: 3px;
+  box-shadow: 0 0 6px rgba(252, 238, 10, 0.4); /* Subtle Yellow Glow */
+  transition: all 0.3s ease;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ffffff; /* White on Hover */
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.8); /* White Glow */
+}
+::-webkit-scrollbar-corner {
+  background-color: transparent;
+}
+
+/* Hide Native Spinners for Input Number */
+/* Chrome, Safari, Edge, Opera */
+input[type=number]::-webkit-outer-spin-button,
+input[type=number]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+/* Firefox */
+input[type=number] {
+  -moz-appearance: textfield;
+}
+
+/* --- One-time Hover Scan Effect & Subtle CRT --- */
+.scan-on-hover {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Reduced to simple hover scan effect, CRT texture moved to .crt-texture */
+
+/* Keyframes for Transform-based Single Shot Scan */
+@keyframes holo-scan-drop {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(400%); /* Move safely past the bottom */
+    opacity: 0;
+  }
+}
+
+/* Independent/Standalone Holo Scanner UI Component */
+.holo-scanner {
+  position: absolute;
+  top: -120%; /* Start strictly ABOVE the image (matching height of 120%) */
+  left: 0;
+  width: 100%;
+  height: 120%; /* Massive Beam for Maximum Thickness */
+  z-index: 20;
+  pointer-events: none;
+  
+  /* Ghostly, Ultra-Thick, Ethereal Beam (Ultra Faint V30) */
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 240, 255, 0.01) 10%, /* Soft Aura */
+    rgba(0, 200, 255, 0.1) 30%, /* Subtle Mid */
+    rgba(0, 255, 255, 0.2) 45%, /* Ultra Ghost Core Start */
+    rgba(0, 255, 255, 0.2) 55%, /* Ultra Ghost Core End */
+    rgba(0, 200, 255, 0.1) 70%, /* Subtle Mid */
+    rgba(0, 240, 255, 0.01) 90%, /* Soft Aura */
+    transparent 100%
+  );
+  
+  opacity: 0;
+  mix-blend-mode: screen;
+  filter: blur(6px); /* Very Soft, Atmospheric Blur */
+  /* Remove transition, let animation handle it */
+}
+
+/* Trigger on Group Hover - Play ONCE */
+.group:hover .holo-scanner {
+  /* 2s Smooth Balanced Curve (Standard Ease-In-Out) */
+  animation: holo-scan-drop 2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* --- CRT Texture (Standalone) --- */
+.crt-texture {
+  position: relative;
+}
+.crt-texture::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  /* Micro-lines pattern - Restored Original Subtle Style */
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 2px,
+    rgba(0, 0, 0, 0.2) 2px,
+    rgba(0, 0, 0, 0.2) 3px
+  );
+  background-size: 100% 3px;
+  opacity: 0.6;
+  mix-blend-mode: overlay;
+}
+
+/* --- Cyber Blur (Gaussian & Grey & Noise) --- */
+.cyber-blur {
+  /* Soft Gaussian Blur + Desaturated Grey Tone */
+  /* Lower brightness for darker feel */
+  filter: blur(16px) grayscale(90%) brightness(0.6) contrast(1.1);
+  
+  /* Slight scale to prevent blur edge transparency issues */
+  transform: scale(1.05);
+
+  opacity: 0.9;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --- Static Noise Overlay & Gradient --- */
+.noise-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 25;
+  mix-blend-mode: overlay;
+  
+  /* Force sharp pixels for noise */
+  image-rendering: pixelated; 
+  image-rendering: crisp-edges;
+
+  background-image: 
+    /* Gradient: Whiteish top -> Dark bottom */
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.1) 0%, rgba(0, 0, 0, 0.6) 80%, rgba(0, 0, 0, 0.9) 100%),
+    /* Noise Texture - Increased Frequency for sharper grain */
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.5' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    
+  background-size: auto, 128px 128px; /* Tiled small for sharpness */
+}
+
+/* Reduced blur for thumbnails */
+.cyber-blur-sm {
+  filter: blur(4px) grayscale(90%) brightness(0.6) contrast(1.2);
+  transform: scale(1.05);
+}
+
+/* --- Utility Classes --- */
+.bg-cyber-plate {
+  background-color: rgba(5, 5, 5, 0.7); /* Deep dark glass */
+  border: 1px solid rgba(255, 255, 255, 0.08); /* Base subtle border */
+  backdrop-filter: blur(8px); /* Frosted glass effect */
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+}
+
+/* Obsidian Glass 2.0 (Tech Edition) */
+.bg-obsidian-glass {
+  background-color: rgba(5, 5, 5, 0.2); /* High Transparency */
+  backdrop-filter: blur(4px);
+  /* Tech Border: Very subtle cyan/white mix for a "screen" feel */
+  border: 1px solid rgba(0, 240, 255, 0.15); 
+  /* Tech Glow: Subtle inner glow to define the volume */
+  box-shadow: 
+    0 4px 30px rgba(0, 0, 0, 0.3),
+    inset 0 0 20px rgba(0, 240, 255, 0.03); 
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Text Selection */
+::selection {
+  background-color: #FF003C; /* cp-red */
+  color: #fff;
+}
+
+/* --- Cyber Button (Chamfered) --- */
+.btn-cyber-cut {
+  position: relative;
+  background: #FCEE0A; /* The Border Color */
+  padding: 1px; /* The Border Thickness - Ultra Thin */
+  clip-path: polygon(
+    20px 0, 100% 0, 
+    100% calc(100% - 20px), calc(100% - 20px) 100%, 
+    0 100%, 0 20px
+  );
+  transition: all 0.3s ease;
+  overflow: hidden;
+  /* Reset default border/outline since we simulate it */
+  border: none !important; 
+  outline: none !important;
+}
+
+/* Default state: Shine is parked at left (-100%). Transition handles the "Return" (Rebound) from right. */
+.btn-cyber-cut::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.9), /* Brighter core */
+    transparent
+  );
+  transform: skewX(-25deg);
+  z-index: 10;
+  pointer-events: none;
+  /* Rebound speed (Right -> Left when unhovering) */
+  transition: left 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); 
+}
+
+/* Hover State: Shine moves to right (200%). */
+.btn-cyber-cut:not(:disabled):hover::before {
+  left: 200%;
+  /* Charge speed (Left -> Right when hovering) */
+  transition: left 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-cyber-cut:not(:disabled):hover {
+  box-shadow: 0 0 25px rgba(252, 238, 10, 0.6);
+  transform: scale(1.02);
+}
+
+.btn-cyber-cut-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  /* Dark Yellow background (Not transparent, simulate solid dark plate) */
+  background: #111100; 
+  color: #FCEE0A;
+  /* Harder font stack */
+  font-family: 'Orbitron', 'Microsoft YaHei UI', 'SimHei', sans-serif;
+  font-size: 1.4rem;
+  letter-spacing: 4px;
+  font-weight: 900;
+  /* Inner clip path slightly smaller to match parent if needed, but since we use padding, 
+     we can just fill the parent. However, to keep the cut corner parallel, we often use the same clip path 
+     or just let the parent clip it. 
+     Since padding is 1px, the inner content rectangle will naturally be clipped by the parent's clip-path.
+     But to be safe and ensure the inner bg doesn't bleed weirdly on sub-pixels, we can keep the clip-path 
+     matches or slightly adjust. 
+     Actually, if parent has clip-path, child behaves like normal rectangle inside.
+     So we don't strictly need clip-path here unless we want a double-border effect.
+     User wants "Thinner yellow border". 1px padding on parent with yellow bg gives exactly that.
+     So we REMOVE clip-path from content to let it fill the clipped parent.
+  */
+  clip-path: polygon(
+    19px 0, 100% 0, 
+    100% calc(100% - 19px), calc(100% - 19px) 100%, 
+    0 100%, 0 19px
+  );
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  position: relative;
+  z-index: 5;
+  text-shadow: 0 0 2px rgba(0, 0, 0, 0.8);
+}
+
+/* Hover State - Fill Yellow (Only when enabled) */
+.btn-cyber-cut:not(:disabled):hover .btn-cyber-cut-content {
+  background: #FCEE0A;
+  color: #000000;
+  letter-spacing: 8px; /* Dramatic expansion */
+  font-weight: 900;
+  text-shadow: none;
+}
+
+/* Disabled State */
+.btn-cyber-cut:disabled {
+  background: #333;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+.btn-cyber-cut:disabled .btn-cyber-cut-content {
+  background: #1a1a1a;
+  color: #555;
+  letter-spacing: 2px;
+}
+
+/* Loading Spin */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.animate-spin-fast {
+  animation: spin 0.8s linear infinite;
+}
+/* --- Boot Sequence Glitch & Holographic Effects (Restored) --- */
+
+@keyframes glitch {
+  0% {
+    transform: translate(0);
+  }
+  20% {
+    transform: translate(-2px, 2px);
+  }
+  40% {
+    transform: translate(-2px, -2px);
+  }
+  60% {
+    transform: translate(2px, 2px);
+  }
+  80% {
+    transform: translate(2px, -2px);
+  }
+  100% {
+    transform: translate(0);
+  }
+}
+
+.glitch {
+  position: relative;
+  color: #fff;
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+}
+
+.glitch::before {
+  left: 2px;
+  text-shadow: -1px 0 #cc00ff;
+  clip: rect(44px, 450px, 56px, 0);
+  animation: glitch-anim 5s infinite linear alternate-reverse;
+}
+
+.glitch::after {
+  left: -2px;
+  text-shadow: -1px 0 #00f0ff;
+  clip: rect(44px, 450px, 56px, 0);
+  animation: glitch-anim2 5s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+  0% { clip: rect(13px, 9999px, 86px, 0); }
+  20% { clip: rect(28px, 9999px, 15px, 0); }
+  40% { clip: rect(89px, 9999px, 5px, 0); }
+  60% { clip: rect(6px, 9999px, 63px, 0); }
+  80% { clip: rect(45px, 9999px, 93px, 0); }
+  100% { clip: rect(32px, 9999px, 2px, 0); }
+}
+
+@keyframes glitch-anim2 {
+  0% { clip: rect(65px, 9999px, 100px, 0); }
+  20% { clip: rect(4px, 9999px, 34px, 0); }
+  40% { clip: rect(21px, 9999px, 73px, 0); }
+  60% { clip: rect(54px, 9999px, 12px, 0); }
+  80% { clip: rect(10px, 9999px, 83px, 0); }
+  100% { clip: rect(92px, 9999px, 46px, 0); }
+}
+
+/* Photon Glow Effects */
+.photon-glow {
+  text-shadow: 0 0 5px rgba(0, 240, 255, 0.5), 0 0 10px rgba(0, 240, 255, 0.3);
+}
+
+.photon-border {
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.15), inset 0 0 10px rgba(0, 240, 255, 0.05);
+}
+
+/* --- Next-Gen HUD Boot Sequence --- */
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spin-reverse-slow {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes pulse-fast {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 10s linear infinite;
+}
+
+.animate-spin-reverse-slow {
+  animation: spin-reverse-slow 15s linear infinite;
+}
+
+.animate-pulse-fast {
+  animation: pulse-fast 2s ease-in-out infinite;
+}
+
+/* Perspective Grid Background */
+.hud-grid {
+  background-size: 50px 50px;
+  background-image:
+    linear-gradient(to right, rgba(0, 240, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
+  mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+  transform: perspective(500px) rotateX(20deg) scale(1.5);
+  animation: grid-move 20s linear infinite;
+}
+
+@keyframes grid-move {
+  0% { transform: perspective(500px) rotateX(20deg) scale(1.5) translateY(0); }
+  100% { transform: perspective(500px) rotateX(20deg) scale(1.5) translateY(50px); }
+}
+
+/* HUD Ring SVG Styles */
+.hud-ring-dash {
+  stroke-dasharray: 20, 10;
+}
+
+/* --- New Visual Effects for BootSequence (Upgrade) --- */
+
+/* 1. Breathing Animation (Natural) */
+@keyframes breathe {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(0.95);
+    box-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.6);
+  }
+}
+
+.animate-breathe {
+  animation: breathe 3s ease-in-out infinite;
+}
+
+/* 2. Chip / Module Activation (V3 - Wide Tech Design) */
+.chip-wrapper {
+  position: absolute;
+  padding: 8px; /* More padding for outer glow space */
+  z-index: 20;
+}
+
+.chip-bracket {
+  position: relative;
+  background: rgba(5, 10, 15, 0.6); /* Darker base */
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(0, 240, 255, 0.1);
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  min-width: 240px; /* Wider modules */
+  /* Cyber Grid Texture Pattern */
+  background-image: 
+    linear-gradient(rgba(0, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Corner Brackets using pseudo-elements (Refined) */
+.chip-bracket::before,
+.chip-bracket::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border: 2px solid transparent;
+  transition: all 0.5s ease;
+}
+
+/* Top-Left & Bottom-Right Brackets */
+.chip-bracket::before {
+  top: -2px; left: -2px;
+  border-top-color: rgba(0, 240, 255, 0.4);
+  border-left-color: rgba(0, 240, 255, 0.4);
+}
+.chip-bracket::after {
+  bottom: -2px; right: -2px;
+  border-bottom-color: rgba(0, 240, 255, 0.4);
+  border-right-color: rgba(0, 240, 255, 0.4);
+}
+
+/* Active State V3 */
+.chip-active {
+  background: rgba(0, 20, 30, 0.85);
+  border-color: rgba(0, 240, 255, 0.5);
+  transform: scale(1.02);
+  box-shadow: 0 0 30px rgba(0, 240, 255, 0.15);
+}
+
+.chip-active::before {
+  border-top-color: #00f0ff;
+  border-left-color: #00f0ff;
+  width: 100%; 
+  height: 100%;
+  opacity: 0.5;
+}
+.chip-active::after {
+  border-bottom-color: #00f0ff;
+  border-right-color: #00f0ff;
+  width: 20px;
+  height: 20px;
+  box-shadow: none; /* Clean L-shape, no glow box */
+  filter: drop-shadow(0 0 2px #00f0ff); /* Glow line only */
+}
+
+.chip-active .chip-text {
+  color: #fff;
+  text-shadow: 0 0 10px rgba(0, 240, 255, 0.8);
+}
+
+.chip-active .chip-icon {
+  color: #00f0ff;
+  filter: drop-shadow(0 0 8px rgba(0, 240, 255, 0.8));
+}
+
+/* Center Absolute Helper */
+/* Circuit Background Animation */
+.circuit-path {
+  fill: none;
+  stroke: rgba(0, 240, 255, 0.1);
+  stroke-width: 1;
+  stroke-dasharray: 10, 10;
+  opacity: 0.3;
+}
+
+.circuit-path-active {
+  stroke: rgba(0, 240, 255, 0.6);
+  stroke-width: 1.5;
+  filter: drop-shadow(0 0 2px rgba(0, 240, 255, 0.8));
+  opacity: 1;
+  animation: dash-flow 20s linear infinite;
+}
+
+@keyframes dash-flow {
+  to { stroke-dashoffset: -1000; }
+}
+
+@keyframes cyber-entry {
+  0% {
+    opacity: 0;
+    transform: scale(1.05); /* Subtle scale entry */
+    filter: blur(12px) brightness(1.8) saturate(0.5); /* Ethereal start */
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.0);
+    filter: blur(0px) brightness(1) saturate(1); /* Resolve to reality */
+  }
+}
+
+.animate-cyber-entry {
+  /* Ultra-smooth customized ease out */
+  animation: cyber-entry 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  /* Hardware acceleration hint to prevent layer teardown flicker */
+  will-change: transform, filter, opacity;
+}
+
+/* Hide Native Password Reveal Button (Edge/IE) */
+::-ms-reveal {
+  display: none;
+}
+::-ms-clear {
+  display: none;
+}

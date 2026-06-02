@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>赛博朋克 2077 | 欢迎来到夜之城</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'cp-yellow': '#FCEE0A',
+                        'cp-blue': '#00F0FF',
+                        'cp-red': '#FF003C',
+                        'cp-black': '#0a0a0a',
+                        'cp-dark-gray': '#1a1a1a',
+                        'cp-terminal': '#00ff41', // 终端绿
+                    },
+                    fontFamily: {
+                        'orbitron': ['Orbitron', 'sans-serif'],
+                        'rajdhani': ['Rajdhani', 'sans-serif'],
+                        'mono': ['"Share Tech Mono"', 'monospace'],
+                    },
+                    backgroundImage: {
+                        'grid-pattern': "linear-gradient(to right, #333 1px, transparent 1px), linear-gradient(to bottom, #333 1px, transparent 1px)",
+                    },
+                    animation: {
+                        'pulse-fast': 'pulse 0.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* 基础样式 */
+        body {
+            background-color: #050505;
+            color: white;
+            font-family: 'Rajdhani', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* 滚动条 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #000;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #FCEE0A;
+        }
+
+        /* 故障文字效果 */
+        .glitch {
+            position: relative;
+        }
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        .glitch::before {
+            left: 2px;
+            text-shadow: -1px 0 #ff00c1;
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim 5s infinite linear alternate-reverse;
+        }
+        .glitch::after {
+            left: -2px;
+            text-shadow: -1px 0 #00fff9;
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim2 5s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch-anim {
+            0% { clip: rect(14px, 9999px, 127px, 0); }
+            5% { clip: rect(34px, 9999px, 4px, 0); }
+            10% { clip: rect(89px, 9999px, 16px, 0); }
+            15% { clip: rect(4px, 9999px, 148px, 0); }
+            20% { clip: rect(148px, 9999px, 67px, 0); }
+            25% { clip: rect(36px, 9999px, 99px, 0); }
+            30% { clip: rect(120px, 9999px, 2px, 0); }
+            35% { clip: rect(60px, 9999px, 13px, 0); }
+            40% { clip: rect(136px, 9999px, 94px, 0); }
+            45% { clip: rect(45px, 9999px, 10px, 0); }
+            50% { clip: rect(149px, 9999px, 146px, 0); }
+            55% { clip: rect(113px, 9999px, 114px, 0); }
+            60% { clip: rect(133px, 9999px, 126px, 0); }
+            65% { clip: rect(12px, 9999px, 43px, 0); }
+            70% { clip: rect(137px, 9999px, 61px, 0); }
+            75% { clip: rect(24px, 9999px, 125px, 0); }
+            80% { clip: rect(148px, 9999px, 84px, 0); }
+            85% { clip: rect(12px, 9999px, 139px, 0); }
+            90% { clip: rect(51px, 9999px, 21px, 0); }
+            95% { clip: rect(81px, 9999px, 66px, 0); }
+            100% { clip: rect(60px, 9999px, 110px, 0); }
+        }
+        @keyframes glitch-anim2 {
+            0% { clip: rect(129px, 9999px, 36px, 0); }
+            5% { clip: rect(44px, 9999px, 10px, 0); }
+            10% { clip: rect(113px, 9999px, 147px, 0); }
+            15% { clip: rect(71px, 9999px, 29px, 0); }
+            20% { clip: rect(93px, 9999px, 18px, 0); }
+            25% { clip: rect(79px, 9999px, 137px, 0); }
+            30% { clip: rect(106px, 9999px, 68px, 0); }
+            35% { clip: rect(31px, 9999px, 145px, 0); }
+            40% { clip: rect(43px, 9999px, 53px, 0); }
+            45% { clip: rect(4px, 9999px, 89px, 0); }
+            50% { clip: rect(123px, 9999px, 114px, 0); }
+            55% { clip: rect(26px, 9999px, 66px, 0); }
+            60% { clip: rect(14px, 9999px, 113px, 0); }
+            65% { clip: rect(33px, 9999px, 116px, 0); }
+            70% { clip: rect(148px, 9999px, 28px, 0); }
+            75% { clip: rect(126px, 9999px, 64px, 0); }
+            80% { clip: rect(6px, 9999px, 70px, 0); }
+            85% { clip: rect(45px, 9999px, 148px, 0); }
+            90% { clip: rect(54px, 9999px, 147px, 0); }
+            95% { clip: rect(112px, 9999px, 59px, 0); }
+            100% { clip: rect(36px, 9999px, 60px, 0); }
+        }
+
+        /* 赛博朋克按钮斜切效果 */
+        .cp-button {
+            clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+            transition: all 0.2s ease;
+        }
+        .cp-button:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 4px 4px 0 rgba(0, 240, 255, 0.5);
+        }
+
+        /* 扫描线背景 */
+        .scanlines {
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            background-size: 100% 2px, 3px 100%;
+            pointer-events: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 9999;
+        }
+
+        /* 卡片斜切 */
+        .cp-card {
+            clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
+        }
+
+        /* 图片遮罩 */
+        .hero-overlay {
+            background: linear-gradient(180deg, rgba(5,5,5,0) 0%, #050505 100%);
+        }
+
+        /* 霓虹文字发光 */
+        .neon-text-blue {
+            text-shadow: 0 0 5px #00f0ff, 0 0 10px #00f0ff;
+        }
+        .neon-text-red {
+            text-shadow: 0 0 5px #ff003c, 0 0 10px #ff003c;
+        }
+
+        /* 终端打字机光标 */
+        .typing-cursor::after {
+            content: '█';
+            animation: blink 1s step-end infinite;
+            color: #FCEE0A;
+            margin-left: 2px;
+        }
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+        
+        /* 终端加载动画 */
+        .terminal-loader {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background-color: #FCEE0A;
+            animation: terminal-load 1s infinite;
+        }
+        @keyframes terminal-load {
+            0% { transform: translateX(0); }
+            50% { transform: translateX(20px); }
+            100% { transform: translateX(0); }
+        }
+    </style>
+</head>
+<body class="relative">
+
+    <!-- 扫描线覆盖 -->
+    <div class="scanlines"></div>
+
+    <!-- 导航栏 -->
+    <nav class="fixed w-full z-50 bg-cp-black/90 border-b border-cp-yellow backdrop-blur-sm">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <div class="text-2xl md:text-3xl font-orbitron font-bold tracking-wider text-cp-yellow glitch cursor-pointer" data-text="CYBERPUNK">
+                CYBERPUNK <span class="text-cp-blue text-sm align-top">2077</span>
+            </div>
+
+            <!-- 桌面菜单 -->
+            <div class="hidden md:flex items-center space-x-8 font-orbitron font-bold text-lg tracking-widest">
+                <a href="#world" class="hover:text-cp-blue transition-colors duration-300">世界观</a>
+                <a href="#story" class="hover:text-cp-red transition-colors duration-300">故事</a>
+                <a href="#gangs" class="hover:text-cp-yellow transition-colors duration-300">帮派</a>
+                <a href="#fixer" class="text-cp-yellow hover:text-white transition-colors duration-300 flex items-center gap-2"><i class="fas fa-network-wired"></i> 中间人网络</a>
+            </div>
+
+            <!-- 预购按钮 -->
+            <button class="hidden md:block cp-button bg-cp-yellow text-black font-bold font-orbitron px-8 py-2 uppercase hover:bg-white transition-colors">
+                立即预购
+            </button>
+
+            <!-- 移动端菜单按钮 -->
+            <button id="mobile-menu-btn" class="md:hidden text-cp-yellow text-2xl">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- 移动端菜单 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cp-black border-b border-cp-blue">
+            <div class="flex flex-col p-4 space-y-4 font-orbitron font-bold">
+                <a href="#world" class="text-white hover:text-cp-blue">世界观</a>
+                <a href="#story" class="text-white hover:text-cp-red">故事</a>
+                <a href="#gangs" class="text-white hover:text-cp-yellow">帮派</a>
+                <a href="#fixer" class="text-cp-yellow hover:text-white"><i class="fas fa-network-wired"></i> 中间人网络</a>
+                <button class="cp-button bg-cp-yellow text-black px-4 py-2 w-full text-left">立即预购</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 英雄区域 (Hero Section) -->
+    <header class="relative h-screen flex items-center justify-center overflow-hidden">
+        <!-- 背景图 (使用 Unsplash Cyberpunk 风格图片) -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1535370976884-f4376736ab06?q=80&w=2532&auto=format&fit=crop" 
+                 alt="Night City" 
+                 class="w-full h-full object-cover opacity-60">
+            <div class="hero-overlay absolute inset-0"></div>
+        </div>
+
+        <!-- 内容 -->
+        <div class="relative z-10 container mx-auto px-6 mt-20">
+            <div class="max-w-4xl">
+                <p class="text-cp-blue font-orbitron tracking-[0.5em] mb-4 animate-pulse">NIGHT CITY WIRE_ V.2.1</p>
+                <h1 class="text-6xl md:text-8xl font-black font-orbitron text-white mb-2 glitch" data-text="醒醒吧">
+                    醒醒吧
+                </h1>
+                <h1 class="text-6xl md:text-8xl font-black font-orbitron text-cp-yellow mb-8 glitch" data-text="武士">
+                    武士
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-300 mb-10 max-w-2xl border-l-4 border-cp-red pl-6 py-2 bg-black/50">
+                    我们还有座城市要烧成灰。<br>
+                    进入这个痴迷于权力、魅力和身体改造的黑暗未来巨型都市。
+                </p>
+                
+                <div class="flex flex-col md:flex-row gap-4">
+                    <button class="cp-button bg-cp-red text-white px-10 py-4 font-orbitron font-bold text-xl uppercase tracking-wider flex items-center justify-center gap-2 group">
+                        <i class="fas fa-play text-sm group-hover:animate-ping"></i> 观看预告片
+                    </button>
+                    <button class="cp-button border-2 border-cp-blue text-cp-blue hover:bg-cp-blue hover:text-black px-10 py-4 font-orbitron font-bold text-xl uppercase tracking-wider transition-colors">
+                        探索游戏特色
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部装饰元素 -->
+        <div class="absolute bottom-10 left-0 w-full border-t border-white/20">
+            <div class="container mx-auto px-6 flex justify-between text-xs text-gray-500 font-mono mt-2">
+                <span>SYSTEM: ONLINE</span>
+                <span>COORDINATES: 34.0522° N, 118.2437° W</span>
+                <span>NETWATCH: MONITORING</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- 故事简介 Section -->
+    <section id="story" class="py-20 bg-cp-dark-gray relative">
+        <div class="absolute top-0 right-0 w-1/3 h-full bg-cp-yellow/5 skew-x-12 pointer-events-none"></div>
+        
+        <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+            <div class="order-2 md:order-1">
+                <div class="relative">
+                    <!-- 装饰框 -->
+                    <div class="absolute -top-4 -left-4 w-20 h-20 border-t-4 border-l-4 border-cp-yellow"></div>
+                    <div class="absolute -bottom-4 -right-4 w-20 h-20 border-b-4 border-r-4 border-cp-blue"></div>
+                    
+                    <img src="https://images.unsplash.com/photo-1626294681771-59743a10b843?q=80&w=2532&auto=format&fit=crop" 
+                         alt="Mercenary V" 
+                         class="w-full h-auto cp-card filter grayscale hover:grayscale-0 transition-all duration-500">
+                </div>
+            </div>
+            
+            <div class="order-1 md:order-2">
+                <h2 class="text-cp-blue font-orbitron text-sm tracking-widest mb-2">// THE STORY</h2>
+                <h3 class="text-4xl md:text-5xl font-bold font-orbitron text-white mb-6 uppercase">
+                    成为赛博朋克
+                </h3>
+                <p class="text-gray-400 text-lg mb-6 leading-relaxed">
+                    你扮演 V，一名受雇佣的亡命之徒，正在寻找一种绝无仅有的植入体，它是通向永生的关键。你可以自定义角色的义体、技能和玩法，探索包罗万象的城市，你的选择将决定剧情的走向和你周围的世界。
+                </p>
+                <ul class="space-y-4 mb-8 font-orbitron">
+                    <li class="flex items-center gap-4">
+                        <i class="fas fa-microchip text-cp-yellow"></i>
+                        <span>自定义你的义体装备</span>
+                    </li>
+                    <li class="flex items-center gap-4">
+                        <i class="fas fa-city text-cp-red"></i>
+                        <span>探索庞大的夜之城</span>
+                    </li>
+                    <li class="flex items-center gap-4">
+                        <i class="fas fa-fist-raised text-cp-blue"></i>
+                        <span>书写你的传奇</span>
+                    </li>
+                </ul>
+                <a href="#" class="text-cp-yellow border-b border-cp-yellow hover:text-white hover:border-white transition-colors pb-1 inline-block font-bold">
+                    了解更多关于 V 的背景 >>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 帮派与地区 Section -->
+    <section id="gangs" class="py-20 bg-cp-black bg-[size:40px_40px] bg-grid-pattern">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-6xl font-black font-orbitron text-white mb-4 glitch" data-text="控制街头">控制街头</h2>
+                <p class="text-cp-yellow font-mono">// 帮派与企业</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1: Maelstrom -->
+                <div class="group relative bg-cp-dark-gray cp-card hover:-translate-y-2 transition-transform duration-300 border border-gray-800 hover:border-cp-red">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1563089145-599997674d42?q=80&w=2370&auto=format&fit=crop" alt="Maelstrom" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold font-orbitron text-white mb-2 group-hover:text-cp-red transition-colors">漩涡帮 (Maelstrom)</h3>
+                        <p class="text-gray-400 text-sm mb-4">这帮人对赛博改造有着病态的痴迷。他们主要盘踞在沃森区的工业地带。</p>
+                        <div class="flex justify-between items-center border-t border-gray-700 pt-4">
+                            <span class="text-xs font-mono text-gray-500">威胁等级: 极高</span>
+                            <i class="fas fa-skull text-cp-red"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Arasaka -->
+                <div class="group relative bg-cp-dark-gray cp-card hover:-translate-y-2 transition-transform duration-300 border border-gray-800 hover:border-cp-red">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1480796927426-f609979314bd?q=80&w=2370&auto=format&fit=crop" alt="Arasaka" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold font-orbitron text-white mb-2 group-hover:text-cp-red transition-colors">荒坂集团 (Arasaka)</h3>
+                        <p class="text-gray-400 text-sm mb-4">拥有巨额财富和私人军队的日本家族企业。夜之城实际上的统治者之一。</p>
+                        <div class="flex justify-between items-center border-t border-gray-700 pt-4">
+                            <span class="text-xs font-mono text-gray-500">影响力: 统治级</span>
+                            <i class="fas fa-building text-cp-red"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Valentinos -->
+                <div class="group relative bg-cp-dark-gray cp-card hover:-translate-y-2 transition-transform duration-300 border border-gray-800 hover:border-cp-red">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1555617778-02518510b9fa?q=80&w=2370&auto=format&fit=crop" alt="Valentinos" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold font-orbitron text-white mb-2 group-hover:text-cp-red transition-colors">瓦伦蒂诺帮 (Valentinos)</h3>
+                        <p class="text-gray-400 text-sm mb-4">这帮人把荣誉、正义和兄弟情义看得比什么都重。海伍德区是他们的地盘。</p>
+                        <div class="flex justify-between items-center border-t border-gray-700 pt-4">
+                            <span class="text-xs font-mono text-gray-500">人数: 众多</span>
+                            <i class="fas fa-users text-cp-red"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gemini Powered Feature: The Fixer's Network -->
+    <section id="fixer" class="py-20 bg-gray-900 border-t border-b border-cp-yellow relative overflow-hidden">
+        <!-- 背景装饰 -->
+        <div class="absolute inset-0 pointer-events-none opacity-10 bg-[url('https://www.transparenttextures.com/patterns/diagmonds-light.png')]"></div>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="flex flex-col md:flex-row gap-12">
+                <!-- 左侧：控制台 -->
+                <div class="w-full md:w-1/3">
+                    <div class="bg-cp-black border border-cp-yellow p-6 shadow-[0_0_20px_rgba(252,238,10,0.3)] cp-card">
+                        <h2 class="text-3xl font-black font-orbitron text-cp-yellow mb-2 flex items-center gap-2">
+                            <i class="fas fa-satellite-dish animate-pulse"></i> 中间人网络
+                        </h2>
+                        <p class="text-gray-400 text-sm font-mono mb-6 border-b border-gray-700 pb-4">
+                            // 连接到夜之城本地子网...<br>
+                            // 正在寻找可用委托...
+                        </p>
+
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-cp-blue font-bold mb-2 font-orbitron text-sm">选择任务类型</label>
+                                <select id="gig-type" class="w-full bg-cp-dark-gray border border-gray-700 text-white p-3 font-mono focus:border-cp-blue focus:outline-none focus:shadow-[0_0_10px_#00f0ff]">
+                                    <option value="Stealth/Infiltration">潜入 / 偷窃数据 (Stealth)</option>
+                                    <option value="Gun for Hire">雇佣枪手 / 清理帮派 (Combat)</option>
+                                    <option value="Cyberpsycho Sighting">赛博精神病目击 (Boss Fight)</option>
+                                    <option value="Extraction">营救行动 (Rescue)</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-cp-blue font-bold mb-2 font-orbitron text-sm">首选区域</label>
+                                <select id="gig-district" class="w-full bg-cp-dark-gray border border-gray-700 text-white p-3 font-mono focus:border-cp-blue focus:outline-none focus:shadow-[0_0_10px_#00f0ff]">
+                                    <option value="Watson">沃森区 (Watson)</option>
+                                    <option value="Westbrook">威斯特布鲁克 (Westbrook)</option>
+                                    <option value="Pacifica">太平洲 (Pacifica)</option>
+                                    <option value="City Center">市中心 (City Center)</option>
+                                    <option value="Heywood">海伍德 (Heywood)</option>
+                                </select>
+                            </div>
+
+                            <button onclick="generateGig()" id="generate-btn" class="w-full mt-6 cp-button bg-cp-blue text-black font-bold font-orbitron py-4 uppercase hover:bg-white hover:text-cp-red transition-all flex items-center justify-center gap-2 text-lg group">
+                                <span>✨ 接收委托</span>
+                                <i class="fas fa-angle-double-right group-hover:translate-x-1 transition-transform"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右侧：任务详情 (Terminal Output) -->
+                <div class="w-full md:w-2/3">
+                    <div class="h-full min-h-[400px] bg-black border-2 border-gray-800 p-6 relative font-mono text-sm md:text-base leading-relaxed overflow-hidden shadow-inner" style="box-shadow: inset 0 0 50px rgba(0,0,0,0.9);">
+                        <!-- Terminal Header -->
+                        <div class="flex justify-between items-center text-xs text-gray-500 mb-4 border-b border-gray-800 pb-2">
+                            <span>SECURE CONNECTION: ENCRYPTED [WPA2-PSK-NETWATCH-BYPASS]</span>
+                            <span id="connection-status" class="text-green-500">ONLINE</span>
+                        </div>
+
+                        <!-- Content Area -->
+                        <div id="terminal-content" class="text-green-400 typing-cursor space-y-4">
+                            <p class="text-gray-500">// 等待输入指令...</p>
+                            <p class="text-gray-500">// 选择参数并点击 "接收委托" 以从中间人数据库获取任务。</p>
+                        </div>
+
+                        <!-- Loading Overlay -->
+                        <div id="loading-overlay" class="hidden absolute inset-0 bg-black/90 flex flex-col items-center justify-center z-20">
+                            <div class="text-cp-yellow font-orbitron text-2xl font-bold animate-pulse mb-4">DECRYPTING DATA SHARD...</div>
+                            <div class="w-64 h-2 bg-gray-800 overflow-hidden">
+                                <div class="h-full bg-cp-yellow animate-[progress_2s_ease-in-out_infinite]"></div>
+                            </div>
+                            <div class="text-cp-blue font-mono text-xs mt-2">BYPASSING FIREWALL... 67%</div>
+                        </div>
+
+                        <!-- Scanline Overlay inside terminal -->
+                        <div class="absolute inset-0 pointer-events-none bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.1)_50%),linear-gradient(90deg,rgba(255,0,0,0.03),rgba(0,255,0,0.01),rgba(0,0,255,0.03))] bg-[length:100%_3px,3px_100%]"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 数据/武器展示区 -->
+    <section id="arsenal" class="py-20 bg-cp-yellow text-black clip-path-slant">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row items-center">
+            <div class="w-full md:w-1/2 mb-10 md:mb-0 pr-0 md:pr-10">
+                <h2 class="text-5xl font-black font-orbitron mb-6">未来军火库</h2>
+                <p class="text-lg font-bold mb-4">智能武器、动能武器、科技武器。</p>
+                <p class="mb-8 leading-relaxed">
+                    无论你是喜欢用武士刀近身肉搏，还是用智能步枪自动锁定敌人，夜之城的黑市都能满足你。结合你的义体能力，创造出独特的战斗风格。
+                </p>
+                <button class="cp-button bg-black text-cp-yellow border-2 border-black px-8 py-3 font-bold hover:bg-transparent hover:text-black transition-all">
+                    查看武器列表
+                </button>
+            </div>
+            <div class="w-full md:w-1/2 relative">
+                 <!-- 伪装的武器UI展示 -->
+                 <div class="border-4 border-black p-2 bg-black/10">
+                     <div class="grid grid-cols-2 gap-2">
+                         <div class="bg-black p-4 text-cp-yellow font-mono text-xs">
+                             <div class="text-xl mb-2"><i class="fas fa-crosshairs"></i></div>
+                             <div>ACCURACY: 98%</div>
+                             <div class="w-full bg-gray-800 h-1 mt-1"><div class="bg-cp-yellow h-full w-[98%]"></div></div>
+                         </div>
+                         <div class="bg-black p-4 text-cp-blue font-mono text-xs">
+                             <div class="text-xl mb-2"><i class="fas fa-bolt"></i></div>
+                             <div>FIRE RATE: HIGH</div>
+                             <div class="w-full bg-gray-800 h-1 mt-1"><div class="bg-cp-blue h-full w-[80%]"></div></div>
+                         </div>
+                     </div>
+                     <img src="https://images.unsplash.com/photo-1590634338565-4c7b3635987c?q=80&w=2370&auto=format&fit=crop" alt="Cyberpunk Weapon" class="w-full h-64 object-cover mt-2 grayscale contrast-125">
+                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 媒体库 / 截图 -->
+    <section id="media" class="py-20 bg-cp-black">
+        <div class="container mx-auto px-6">
+            <div class="flex justify-between items-end mb-10 border-b border-gray-800 pb-4">
+                <h2 class="text-3xl font-bold font-orbitron text-white">截图库 <span class="text-cp-yellow text-sm">// GALLERY</span></h2>
+                <div class="flex gap-2">
+                    <div class="w-3 h-3 bg-cp-red"></div>
+                    <div class="w-3 h-3 bg-cp-yellow"></div>
+                    <div class="w-3 h-3 bg-cp-blue"></div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- 占位图 1 -->
+                <div class="relative overflow-hidden group h-64 cp-card border border-gray-800">
+                    <img src="https://images.unsplash.com/photo-1605218427306-6354db696fe5?q=80&w=2370&auto=format&fit=crop" class="w-full h-full object-cover transition duration-500 group-hover:scale-110 group-hover:grayscale-0 grayscale">
+                    <div class="absolute inset-0 bg-cp-yellow/20 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+                        <i class="fas fa-search text-3xl text-black"></i>
+                    </div>
+                </div>
+                <!-- 占位图 2 -->
+                <div class="relative overflow-hidden group h-64 cp-card border border-gray-800 lg:col-span-2">
+                    <img src="https://images.unsplash.com/photo-1555680202-c86f0e12f086?q=80&w=2370&auto=format&fit=crop" class="w-full h-full object-cover transition duration-500 group-hover:scale-110 group-hover:grayscale-0 grayscale">
+                    <div class="absolute bottom-0 left-0 bg-black/80 p-2 text-xs font-mono text-cp-blue w-full transform translate-y-full group-hover:translate-y-0 transition duration-300">
+                        LOCATION: JAPANTOWN
+                    </div>
+                </div>
+                <!-- 占位图 3 -->
+                <div class="relative overflow-hidden group h-64 cp-card border border-gray-800">
+                    <img src="https://images.unsplash.com/photo-1504639725590-34d0984388bd?q=80&w=2274&auto=format&fit=crop" class="w-full h-full object-cover transition duration-500 group-hover:scale-110 group-hover:grayscale-0 grayscale">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-cp-dark-gray border-t-4 border-cp-yellow pt-16 pb-8">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div>
+                    <h3 class="text-2xl font-orbitron font-bold text-white mb-6">CD PROJEKT RED</h3>
+                    <p class="text-gray-500 text-sm">
+                        CD PROJEKT®, Cyberpunk®, Cyberpunk 2077® are registered trademarks of CD PROJEKT S.A. © 2023 CD PROJEKT S.A. All rights reserved.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-cp-blue font-bold mb-4 font-orbitron">游戏资讯</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="#" class="hover:text-cp-yellow transition">补丁说明</a></li>
+                        <li><a href="#" class="hover:text-cp-yellow transition">DLC：往日之影</a></li>
+                        <li><a href="#" class="hover:text-cp-yellow transition">社区论坛</a></li>
+                        <li><a href="#" class="hover:text-cp-yellow transition">技术支持</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-cp-red font-bold mb-4 font-orbitron">关注我们</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-gray-800 flex items-center justify-center hover:bg-cp-yellow hover:text-black transition cp-card"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 flex items-center justify-center hover:bg-cp-blue hover:text-black transition cp-card"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 flex items-center justify-center hover:bg-white hover:text-black transition cp-card"><i class="fab fa-discord"></i></a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 flex items-center justify-center hover:bg-cp-red hover:text-white transition cp-card"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4 font-orbitron">订阅新闻</h4>
+                    <div class="flex">
+                        <input type="email" placeholder="输入你的邮箱" class="bg-black border border-gray-700 px-4 py-2 text-white w-full focus:outline-none focus:border-cp-yellow font-mono text-sm">
+                        <button class="bg-cp-yellow text-black px-4 py-2 font-bold hover:bg-white transition">>></button>
+                    </div>
+                    <p class="text-xs text-gray-600 mt-2">订阅即代表同意我们的隐私政策。</p>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 text-center">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Cyberpunk_2077_logo.svg/2560px-Cyberpunk_2077_logo.svg.png" alt="Logo" class="h-8 mx-auto opacity-50 mb-4 invert">
+                <p class="text-gray-600 text-xs font-mono">
+                    DESIGNED BY AI ASSISTANT. NOT AN OFFICIAL SITE.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const apiKey = ""; // System provides the key
+
+        // 移动端菜单切换
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // 点击菜单项后关闭菜单
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 简单的滚动淡入效果 (Scroll Reveal)
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // 给主要部分添加淡入动画类
+        document.querySelectorAll('section h2, section p, .cp-card').forEach((el) => {
+            el.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-10');
+            observer.observe(el);
+        });
+
+        // 随机字符解码效果 (Decryption Effect)
+        const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890!@#$%^&*";
+        document.querySelectorAll('.glitch').forEach(header => {
+            header.onmouseover = event => {
+                let iteration = 0;
+                const originalText = event.target.dataset.value || event.target.innerText; 
+                
+                clearInterval(event.target.interval);
+
+                event.target.interval = setInterval(() => {
+                    event.target.innerText = event.target.innerText
+                        .split("")
+                        .map((letter, index) => {
+                            if(index < iteration) {
+                                return originalText[index];
+                            }
+                            return letters[Math.floor(Math.random() * 26)]
+                        })
+                        .join("");
+
+                    if(iteration >= originalText.length){ 
+                        clearInterval(event.target.interval);
+                        event.target.innerText = originalText; 
+                    }
+                    
+                    iteration += 1 / 3;
+                }, 30);
+            }
+        });
+
+        // --- Gemini API Integration ---
+
+        async function generateGig() {
+            const type = document.getElementById('gig-type').value;
+            const district = document.getElementById('gig-district').value;
+            const terminalContent = document.getElementById('terminal-content');
+            const loadingOverlay = document.getElementById('loading-overlay');
+            const btn = document.getElementById('generate-btn');
+
+            // Show loading state
+            loadingOverlay.classList.remove('hidden');
+            btn.disabled = true;
+            btn.classList.add('opacity-50', 'cursor-not-allowed');
+
+            const prompt = `
+                You are a Fixer in the world of Cyberpunk 2077 (like Regina Jones, Wakako, or Mr. Hands).
+                Generate a unique "Gig" (mission) contract for the player (V).
+                
+                Parameters:
+                - Mission Type: ${type}
+                - Location: ${district}
+
+                Instructions:
+                1. Use Cyberpunk 2077 slang naturally (e.g., choom, gonk, eddies, preem, delta, nova, biz).
+                2. Be gritty, direct, and concise.
+                3. Format the output exactly as follows (using HTML tags for styling):
+                
+                <div class="mb-4"><span class="text-cp-blue font-bold">CONTRACT ID:</span> [Random Hex Code]</div>
+                <div class="mb-4"><span class="text-cp-blue font-bold">CLIENT:</span> [Name/Corp]</div>
+                <div class="mb-4"><span class="text-cp-blue font-bold">OBJECTIVE:</span> [Short objective]</div>
+                <div class="mb-6 text-white border-l-2 border-cp-red pl-4 italic">[A short paragraph briefing the mission details. Make it sound like a secure message from a Fixer.]</div>
+                <div class="flex justify-between border-t border-gray-800 pt-4">
+                    <span class="text-cp-yellow">REWARD: [Amount] EDDIES</span>
+                    <span class="text-red-500">DANGER: [High/Med/Low]</span>
+                </div>
+            `;
+
+            try {
+                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        contents: [{
+                            parts: [{
+                                text: prompt
+                            }]
+                        }]
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+
+                const data = await response.json();
+                const generatedText = data.candidates[0].content.parts[0].text;
+
+                // Hide loading and type out content
+                loadingOverlay.classList.add('hidden');
+                
+                // Clear previous content and set new content
+                terminalContent.innerHTML = '';
+                
+                // Simple typewriter effect simulator (by replacing innerHTML directly for HTML tags support)
+                // For complex HTML, direct insertion is safer than char-by-char typing
+                terminalContent.innerHTML = `<div class="animate-pulse mb-2 text-cp-yellow">> INCOMING TRANSMISSION...</div>` + generatedText;
+
+            } catch (error) {
+                console.error('Error:', error);
+                loadingOverlay.classList.add('hidden');
+                terminalContent.innerHTML = `<div class="text-cp-red font-bold">> ERROR: CONNECTION LOST. NETWATCH INTERFERENCE DETECTED. TRY AGAIN.</div>`;
+            } finally {
+                btn.disabled = false;
+                btn.classList.remove('opacity-50', 'cursor-not-allowed');
+            }
+        }
+
+    </script>
+</body>
+</html>
